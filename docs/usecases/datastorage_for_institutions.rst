@@ -261,7 +261,7 @@ knowing about RIA stores, custom configurations are distributed via DataLad's
 run-procedures to simplify workflows further and hide the technical layers of
 the RIA setup:
 
-A `custom procedure <https://jugit.fz-juelich.de/inm7/infrastructure/inm7-datalad/blob/master/inm7_datalad/resources/procedures/cfg_inm7.py>`_
+A `custom procedure <https://github.com/datalad/ria-tools/blob/master/ria_tools/resources/procedures/cfg_inm7.py>`_
 performs the relevant sibling setup with a fully configured link to the RIA store,
 and, on top of it, also creates an associated repository with a publication
 dependency on the RIA store to an institute's GitLab instance [#f1]_.
@@ -272,6 +272,20 @@ fully configured and set up analysis dataset afterwards:
 .. code-block:: bash
 
    $ datalad create -c inm7 <PATH>
+
+.. importantnote:: Historical procedure vs. current DataLad commands
+
+   The archived ``cfg_inm7.py`` procedure linked above was written before
+   :dlcmd:`create-sibling-ria` existed and relied on system-level
+   ``annex.ria-remote.*`` host and base-path settings. In current DataLad
+   versions, the store connection is configured directly with
+   :dlcmd:`create-sibling-ria` using canonical ``ria+`` URLs (such as
+   ``ria+file://``, ``ria+ssh://``, or ``ria+https://``; see section
+   :ref:`riastore`), which can be transparently rewritten per system with
+   Git's ``url.<base>.insteadOf`` configuration (for example, to switch between
+   local filesystem and SSH access). To attach an associated GitLab repository
+   with a publication dependency, combine :dlcmd:`create-sibling-ria` with
+   :dlcmd:`create-sibling-gitlab` and its ``--publish-depends`` option.
 
 Working in this dataset will require only :dlcmd:`save` and
 :dlcmd:`push` commands, and configurations ensure that the projects
@@ -321,6 +335,7 @@ reproducible.
 .. rubric:: Footnotes
 
 .. [#f1] To re-read about DataLad's run-procedures, check out section
-         :ref:`procedures`. You can find the source code of the procedure
-         `on GitLab <https://jugit.fz-juelich.de/inm7/infrastructure/inm7-datalad/blob/master/inm7_datalad/resources/procedures/cfg_inm7.py>`_.
+         :ref:`procedures`. You can find the archived source code of this
+         procedure
+         `on GitHub in datalad/ria-tools <https://github.com/datalad/ria-tools/blob/master/ria_tools/resources/procedures/cfg_inm7.py>`_.
 
